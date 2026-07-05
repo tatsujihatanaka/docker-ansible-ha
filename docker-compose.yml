@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  ansible:
+    build: .
+    container_name: ansible
+    privileged: true
+    networks:
+      cluster_net:
+        ipv4_address: 172.20.0.5
+    volumes:
+      - ./ansible:/ansible
+
+  node1:
+    build: .
+    container_name: node1
+    privileged: true
+    networks:
+      cluster_net:
+        ipv4_address: 172.20.0.10
+
+  node2:
+    build: .
+    container_name: node2
+    privileged: true
+    networks:
+      cluster_net:
+        ipv4_address: 172.20.0.11
+
+networks:
+  cluster_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
