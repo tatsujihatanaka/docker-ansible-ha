@@ -1,0 +1,24 @@
+# Docker関連
+*.log
+*.pid
+*.tar
+*.gz
+*.tmp
+*.bak
+*.swp
+.env
+docker-compose.override.yml
+
+# Ansible関連
+*.retry
+*.vault
+*.cfg
+
+# VSCode関連
+.vscode/
+__pycache__/
+*.pyc
+
+# OS関連
+.DS_Store
+Thumbs.db
