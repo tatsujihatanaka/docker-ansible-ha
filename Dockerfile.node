@@ -1,0 +1,17 @@
+FROM rockylinux:8
+
+# systemd を使うための設定
+ENV container docker
+RUN dnf -y update && \
+    dnf -y install openssh-server sudo passwd iproute && \
+    systemctl enable sshd
+
+# root パスワード設定
+RUN echo "root:rootpass" | chpasswd
+
+# SSH 設定（root ログイン許可 + パスワード認証許可）
+RUN sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config && \
+    sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config
+
+# systemd を PID1 として起動
+CMD ["/usr/sbin/init"]

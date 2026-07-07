@@ -1,0 +1,13 @@
+FROM rockylinux:8
+
+ENV container docker
+
+RUN dnf -y update && \
+    dnf -y install epel-release && \
+    dnf -y install ansible openssh-clients sshpass sudo iproute && \
+    dnf -y install openssh-server && \
+    systemctl enable sshd
+
+WORKDIR /ansible
+
+CMD ["/usr/sbin/init"]
